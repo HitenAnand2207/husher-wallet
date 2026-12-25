@@ -2,15 +2,18 @@
 
 ## Free: Render + MongoDB Atlas (recommended)
 
-1. **Database.** At mongodb.com/atlas create a free M0 cluster (512 MB). Add a database user. Under Network Access allow
-   `0.0.0.0/0`, because Render's free plan has no fixed address; the password is what protects it, so make it long.
-   Copy the connection string and add `/husher_wallet` before the `?`.
+1. **Database.** At mongodb.com/atlas create a free M0 cluster (512 MB) and a database user with `readWrite` on
+   `husher_wallet` only. Copy the connection string and add `/husher_wallet` before the `?`.
 2. **Code.** Push this folder to a GitHub repository. `.env` is ignored by git; keep it that way.
 3. **App.** On render.com choose New > Blueprint and pick the repository. It reads `render.yaml`.
 4. **Settings.** Paste the connection string as `DATABASE_URL`. Render generates `ENCRYPTION_KEY`. Copy it from the
    service's Environment page and save it somewhere safe: if it is lost, stored payout addresses cannot be read.
 5. The hosted site is a demo with simulated payments, because `render.yaml` sets no `HUSHER_API_KEY`. That is the right
    choice for a portfolio: visitors can try the whole flow without real money.
+
+6. **Network access.** The first deploy fails until Atlas lets Render in. In Render, open the service's Connect menu and
+   copy its outbound IP ranges into Atlas under Network Access, then deploy again. Other Render services share those
+   ranges, so the database password still matters, but this is much narrower than allowing `0.0.0.0/0`.
 
 A free Render service sleeps after 15 minutes without visitors and takes about a minute to wake, so open the site
 shortly before showing it to someone.

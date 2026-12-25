@@ -7,11 +7,14 @@ listed coin. SOL arrives in your wallet. The payer never learns your address or 
 
 Sending works too: create a send link, and your receiver enters their own coin and address, which you never see.
 
+**[Try the live demo](https://husher-wallet.onrender.com)**. Payments are simulated, so no crypto is needed. The free host
+sleeps when idle, so the first visit can take about a minute.
+
 ![Landing page: what you ask for on the left, what the payer sees on the right, with your coin and address covered](docs/images/landing.png)
 
 ![Payment page with a one-time deposit address and live progress](docs/images/payment.png)
 
-## Try it in two minutes
+## Run it yourself in two minutes
 
 You need Node 24. No database, API key or crypto: this runs a throwaway MongoDB and simulated payments that finish in
 about 40 seconds.
