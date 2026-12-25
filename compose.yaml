@@ -1,0 +1,21 @@
+# Permanent local MongoDB for `npm start`. Start: docker compose up -d --wait. Data survives restarts in the volume.
+# `docker compose down -v` deletes that data.
+name: husher-wallet
+services:
+  mongo:
+    image: mongo:8
+    command: --replSet rs0 --bind_ip_all
+    restart: unless-stopped
+    ports:
+      # This computer only: there is no password. 27018 avoids clashing with another local MongoDB.
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      # Prisma needs a replica set, so the first check creates a one-member set.
+      test: mongosh --quiet --eval "try { rs.status().ok } catch { rs.initiate({ _id:'rs0', members:[{ _id:0, host:'localhost:27017' }] }).ok }; if (!db.hello().isWritablePrimary) quit(1)"
+      interval: 3s
+      timeout: 10s
+      retries: 30
+volumes:
+  mongo-data:

@@ -1,0 +1,36 @@
+{
+  "name": "husher-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Payment links that settle in the coin the receiver wants, without revealing anyone's address.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node scripts/dev.ts",
+    "build": "prisma generate && tsc -p client",
+    "typecheck": "tsc -p . && tsc -p client --noEmit",
+    "db:push": "prisma db push",
+    "check:husher": "node scripts/check-husher.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@prisma/client": "^6.19.3",
+    "@scure/base": "^2.5.1",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "prisma": "^6.19.3",
+    "qrcode": "^1.5.4",
+    "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/qrcode": "^1.5.6",
+    "mongodb-memory-server": "^12.1.0"
+  }
+}

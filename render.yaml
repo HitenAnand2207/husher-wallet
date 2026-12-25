@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: husher-wallet
+    runtime: node
+    plan: free
+    region: singapore # Same region as the Atlas cluster; every request makes several database calls.
+    buildCommand: npm ci && npm run build && npm run db:push
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: HUSHER_API_KEY
+        sync: false

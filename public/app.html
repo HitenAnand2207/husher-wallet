@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your links | Husher Wallet</title>
+  <meta name="description" content="Get paid in the coin you want without sharing your wallet address.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/dashboard.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="">Husher Wallet</a>
+    <nav><span id="who"></span><button class="quiet" id="logout">Log out</button></nav>
+  </header>
+  <main class="desk">
+    <form class="sheet stack" id="create">
+      <h2>New link</h2>
+      <fieldset class="choice"><legend>What do you want to do?</legend>
+        <label><input type="radio" name="kind" value="request" checked> Get paid</label>
+        <label><input type="radio" name="kind" value="send"> Send money</label>
+      </fieldset>
+      <label>Amount in USDT <input name="amountUsdt" inputmode="decimal" required></label>
+      <div class="stack" id="payout"><label>Paid to you as <select name="asset" id="asset" required></select></label>
+      <label>Your wallet address <small>Encrypted, and erased once you are paid. The payer never sees it.</small><input name="address" autocomplete="off" spellcheck="false" required></label></div>
+      <p class="soft" id="send-hint" hidden>Your receiver opens the link and enters their own coin and address. You never see either.</p>
+      <label><span>Note for the other person</span> <small>Optional</small><input name="note" maxlength="100"></label>
+      <p class="error" role="alert"></p>
+      <button type="submit">Create link</button>
+      <p class="small soft">Exchange and network fees come out of what the receiver gets.</p>
+    </form>
+    <div>
+      <div class="split"><h2>Your links</h2><span class="soft" id="total"></span></div>
+      <p class="error" role="alert" id="list-error"></p>
+      <ul class="requests" id="list" aria-live="polite"><li>Loading your links</li></ul>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Husher Wallet: get paid without sharing your address</title>
+  <meta name="description" content="Get paid in the coin you want without sharing your wallet address.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/landing.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="">Husher Wallet</a>
+    <nav><a href="/login">Log in</a></nav>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>Get paid in your coin. Keep your address to yourself.</h1>
+      <p>Send someone a payment link. They pay with any coin they hold, and you receive the one you asked for. Neither of you sees the other’s address.</p>
+    </div>
+    <form class="envelope two-windows" id="draft">
+      <div class="window stack">
+        <h2>You ask for</h2>
+        <div class="field-row">
+          <label>Amount in USDT <input name="amountUsdt" inputmode="decimal" value="100" required></label>
+          <label>Paid to you as <select name="asset" id="asset" required></select></label>
+        </div>
+        <button type="submit">Create a payment link</button>
+        <p class="error" role="alert"></p>
+      </div>
+      <div class="window stack" aria-live="polite">
+        <h2>They see</h2>
+        <p class="figure"><span id="amount">100</span> USDT</p>
+        <dl class="facts">
+          <div><dt>They pay with</dt><dd>Any listed coin</dd></div>
+          <div><dt>Your coin</dt><dd><span class="covered" role="img" aria-label="Hidden"></span></dd></div>
+          <div><dt>Your address</dt><dd><span class="covered" role="img" aria-label="Hidden"></span></dd></div>
+        </dl>
+      </div>
+    </form>
+    <section>
+      <h2>How a payment travels</h2>
+      <ol class="steps">
+        <li><h3>You share a link</h3><p>Choose an amount, a coin and where it should land. Your address is encrypted, never shown to the payer, and erased once you are paid.</p></li>
+        <li><h3>They pay a one-time address</h3><p>They pick a coin and get a deposit address made for this payment only.</p></li>
+        <li><h3>Your coin arrives</h3><p>Husher’s exchange converts the payment and sends it to your wallet. We never hold your keys.</p></li>
+      </ol>
+    </section>
+    <section class="stack">
+      <h2>Sending works the same way</h2>
+      <p class="prose">Create a send link, and your receiver enters their own coin and address. You pay in the coin you hold and never learn either.</p>
+    </section>
+  </main>
+  <footer>Transactions stay visible on public blockchains. Husher Wallet keeps the two sides from being shown to each other; it does not make payments untraceable.</footer>
+</body>
+</html>

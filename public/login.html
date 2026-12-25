@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in to Husher Wallet</title>
+  <meta name="description" content="Get paid in the coin you want without sharing your wallet address.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/login.js"></script>
+</head>
+<body>
+  <header class="bar"><a class="brand" href="/"><img src="/favicon.svg" alt="">Husher Wallet</a></header>
+  <main class="narrow">
+    <div class="envelope">
+      <form class="window stack" id="form">
+        <h2 id="title">Log in</h2>
+        <label id="name-field" hidden>Name <small>People who open your links see this.</small><input name="name" maxlength="40" autocomplete="name" disabled required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <small id="hint" hidden>At least 10 characters.</small><input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="error" role="alert"></p>
+        <button type="submit" id="submit">Log in</button>
+        <button type="button" class="link" id="switch">Create an account instead</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
