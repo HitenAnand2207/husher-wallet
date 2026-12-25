@@ -4,8 +4,10 @@ import {
 import { promisify } from 'node:util';
 
 const scryptAsync = promisify<string, Buffer, number, Buffer>(scrypt);
-const key = Buffer.from(process.env.ENCRYPTION_KEY ?? '', 'hex');
-if (key.length !== 32) throw new Error('ENCRYPTION_KEY must be 64 hex characters. See .env.example.');
+const rawKey = process.env.ENCRYPTION_KEY ?? '';
+// Hosts such as Render generate keys as base64.
+const key = Buffer.from(rawKey, rawKey.length === 64 ? 'hex' : 'base64');
+if (key.length !== 32) throw new Error('ENCRYPTION_KEY must be 32 bytes, as 64 hex characters or base64. See .env.example.');
 
 export const randomId = (bytes = 16) => randomBytes(bytes).toString('base64url');
 export const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');

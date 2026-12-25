@@ -17,6 +17,5 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: ENCRYPTION_KEY
-        sync: false
-      - key: HUSHER_API_KEY
-        sync: false
+        generateValue: true
+      # No HUSHER_API_KEY: the hosted site is a demo with simulated payments.

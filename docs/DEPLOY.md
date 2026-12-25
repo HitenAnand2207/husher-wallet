@@ -7,15 +7,10 @@
    Copy the connection string and add `/husher_wallet` before the `?`.
 2. **Code.** Push this folder to a GitHub repository. `.env` is ignored by git; keep it that way.
 3. **App.** On render.com choose New > Blueprint and pick the repository. It reads `render.yaml`.
-4. **Settings.** Paste the connection string as `DATABASE_URL`. For `ENCRYPTION_KEY`, paste the output of:
-
-   ```powershell
-   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-   ```
-
-   Save that key somewhere safe. If it is lost, stored payout addresses cannot be read.
-5. Leave `HUSHER_API_KEY` empty for a demo with simulated payments. That is the right choice for a portfolio: visitors can
-   try the whole flow without real money.
+4. **Settings.** Paste the connection string as `DATABASE_URL`. Render generates `ENCRYPTION_KEY`. Copy it from the
+   service's Environment page and save it somewhere safe: if it is lost, stored payout addresses cannot be read.
+5. The hosted site is a demo with simulated payments, because `render.yaml` sets no `HUSHER_API_KEY`. That is the right
+   choice for a portfolio: visitors can try the whole flow without real money.
 
 A free Render service sleeps after 15 minutes without visitors and takes about a minute to wake, so open the site
 shortly before showing it to someone.
