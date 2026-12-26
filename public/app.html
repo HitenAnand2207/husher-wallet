@@ -6,7 +6,7 @@
   <title>Your links | Husher Wallet</title>
   <meta name="description" content="Get paid in the coin you want without sharing your wallet address.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/js/dashboard.js"></script>
 </head>
@@ -18,7 +18,7 @@
   <main class="desk">
     <form class="sheet stack" id="create">
       <h2>New link</h2>
-      <fieldset class="choice"><legend>What do you want to do?</legend>
+      <fieldset class="tabs"><legend class="sr">What do you want to do?</legend>
         <label><input type="radio" name="kind" value="request" checked> Get paid</label>
         <label><input type="radio" name="kind" value="send"> Send money</label>
       </fieldset>
@@ -37,5 +37,6 @@
       <ul class="requests" id="list" aria-live="polite"><li>Loading your links</li></ul>
     </div>
   </main>
+<footer><p>An independent portfolio project built on the Husher API. Not run by, or affiliated with, Husher.</p></footer>
 </body>
 </html>

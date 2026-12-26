@@ -10,9 +10,12 @@ Sending works too: create a send link, and your receiver enters their own coin a
 **[Try the live demo](https://husher-wallet.onrender.com)**. Payments are simulated, so no crypto is needed. The free host
 sleeps when idle, so the first visit can take about a minute.
 
-![Landing page: what you ask for on the left, what the payer sees on the right, with your coin and address covered](docs/images/landing.png)
+![Landing page: choose an amount and the coin you receive, with your address shown covered, as the payer sees it](docs/images/landing.png)
 
 ![Payment page with a one-time deposit address and live progress](docs/images/payment.png)
+
+This is an independent portfolio project built on the Husher API. The look is inspired by husher.io, but it is not run by,
+or affiliated with, Husher.
 
 ## Run it yourself in two minutes
 

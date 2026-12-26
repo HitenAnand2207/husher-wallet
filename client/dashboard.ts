@@ -107,9 +107,10 @@ $('#logout').addEventListener('click', async () => {
 });
 
 const [{ assets }] = await Promise.all([loadConfig(), load()]);
-const draft: { amountUsdt?: string; asset?: string } = JSON.parse(sessionStorage.getItem('draft') ?? '{}');
+const draft: { kind?: string; amountUsdt?: string; asset?: string } = JSON.parse(sessionStorage.getItem('draft') ?? '{}');
 sessionStorage.removeItem('draft');
 amount.value = draft.amountUsdt ?? '';
+if (draft.kind === 'send') $<HTMLInputElement>('[name=kind][value=send]').checked = true;
 fillAssets(asset, assets.filter((a) => a.canReceive), draft.asset);
 showKind(); // Browsers can restore the previous choice on reload.
 setInterval(() => { if (!document.hidden) load(); }, 10_000);

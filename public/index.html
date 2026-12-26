@@ -6,53 +6,93 @@
   <title>Husher Wallet: get paid without sharing your address</title>
   <meta name="description" content="Get paid in the coin you want without sharing your wallet address.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/js/landing.js"></script>
 </head>
-<body>
+<body class="landing">
   <header class="bar">
     <a class="brand" href="/"><img src="/favicon.svg" alt="">Husher Wallet</a>
-    <nav><a href="/login">Log in</a></nav>
+    <nav>
+      <a class="wide" href="#features">Features</a>
+      <a class="wide" href="#how">How it works</a>
+      <a class="wide" href="#faq">FAQ</a>
+      <a class="wide" href="https://github.com/HitenAnand2207/husher-wallet">Source code</a>
+      <a class="button small-button" href="/login">Log in</a>
+    </nav>
   </header>
   <main>
     <div class="hero">
-      <h1>Get paid in your coin. Keep your address to yourself.</h1>
-      <p>Send someone a payment link. They pay with any coin they hold, and you receive the one you asked for. Neither of you sees the other’s address.</p>
-    </div>
-    <form class="envelope two-windows" id="draft">
-      <div class="window stack">
-        <h2>You ask for</h2>
-        <div class="field-row">
-          <label>Amount in USDT <input name="amountUsdt" inputmode="decimal" value="100" required></label>
-          <label>Paid to you as <select name="asset" id="asset" required></select></label>
+      <h1><span>Get</span> <span>paid.</span> <span>Keep</span> <span>your</span> <span>address</span> <span>quiet.</span></h1>
+      <form class="panel stack" id="draft">
+        <fieldset class="tabs"><legend class="sr">What do you want to do?</legend>
+          <label><input type="radio" name="kind" value="request" checked> Get paid</label>
+          <label><input type="radio" name="kind" value="send"> Send money</label>
+        </fieldset>
+        <div class="swap">
+          <label class="send-side"><span id="amount-label">They pay</span>
+            <span class="money"><input name="amountUsdt" inputmode="decimal" value="100" required><b>USDT</b></span></label>
+          <svg class="arrows" viewBox="0 0 24 24" aria-hidden="true"><path class="out" d="M3 9h17l-4-4"/><path class="in" d="M21 15H4l4 4"/></svg>
+          <label class="receive-side" id="receive"><span>You receive</span>
+            <span class="money"><select name="asset" id="asset" required></select></span></label>
+          <div class="receive-side" id="receiver-picks" hidden><span>They receive</span>
+            <span class="money">Any coin they pick</span></div>
         </div>
-        <button type="submit">Create a payment link</button>
+        <div class="hidden-address"><span id="address-label">Your address, as the payer sees it</span><span class="covered" role="img" aria-label="Hidden"></span></div>
         <p class="error" role="alert"></p>
-      </div>
-      <div class="window stack" aria-live="polite">
-        <h2>They see</h2>
-        <p class="figure"><span id="amount">100</span> USDT</p>
-        <dl class="facts">
-          <div><dt>They pay with</dt><dd>Any listed coin</dd></div>
-          <div><dt>Your coin</dt><dd><span class="covered" role="img" aria-label="Hidden"></span></dd></div>
-          <div><dt>Your address</dt><dd><span class="covered" role="img" aria-label="Hidden"></span></dd></div>
-        </dl>
-      </div>
-    </form>
-    <section>
-      <h2>How a payment travels</h2>
-      <ol class="steps">
-        <li><h3>You share a link</h3><p>Choose an amount, a coin and where it should land. Your address is encrypted, never shown to the payer, and erased once you are paid.</p></li>
-        <li><h3>They pay a one-time address</h3><p>They pick a coin and get a deposit address made for this payment only.</p></li>
-        <li><h3>Your coin arrives</h3><p>Husher’s exchange converts the payment and sends it to your wallet. We never hold your keys.</p></li>
-      </ol>
+        <button type="submit">Create a payment link</button>
+      </form>
+      <p class="fine">An independent portfolio project built on the Husher API. Not run by, or affiliated with, Husher.</p>
+      <a class="hint" href="#coins">Scroll for more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+    </div>
+
+    <section id="coins">
+      <h2>Pay in one coin, receive in another</h2>
+      <div class="marquee"><ul id="coin-cards"></ul></div>
     </section>
-    <section class="stack">
-      <h2>Sending works the same way</h2>
-      <p class="prose">Create a send link, and your receiver enters their own coin and address. You pay in the coin you hold and never learn either.</p>
+
+    <section id="features">
+      <h2>Built to keep both sides private</h2>
+      <div class="features">
+        <article class="feature"><h3>Mix any two coins</h3><p>They pay with what they hold. You get what you asked for.</p>
+          <div class="art chips" aria-hidden="true"><i>BTC</i><i>ETH</i><i>TRX</i><i>USDT</i><i class="lit">SOL</i><i>BNB</i><i>LTC</i><i>USDC</i><i>DOGE</i></div></article>
+        <article class="feature glow-top"><div class="art orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.700l-1.5 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.700l1.5-1.5"/></svg></div>
+          <h3>One link, one payment</h3><p>Every payment gets its own deposit address. Only one person can pay a link at a time.</p></article>
+        <article class="feature"><h3>Erased once you are paid</h3><p>Your address is deleted from our records after delivery.</p>
+          <div class="art ledger" aria-hidden="true"><i><s>Address</s><b>Erased</b></i><i><s>Address</s><b>Erased</b></i><i class="lit"><s>Address</s><b>Delivered</b></i></div></article>
+        <article class="feature"><h3>Hidden both ways</h3><p>The payer never sees your address or coin. You never see theirs.</p>
+          <div class="art switch" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.100A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a15 15 0 0 1-2.6 3.500M6.3 7.600A14.5 14.5 0 0 0 2.5 12c1 2 4.5 6 9.5 6a9.6 9.6 0 0 0 4.2-1M9.9 9.900a3 3 0 0 0 4.2 4.2"/></svg></div></article>
+        <article class="feature"><h3>Encrypted while it waits</h3><p>Addresses are stored with AES-256 encryption and never written to logs.</p>
+          <div class="art sheets" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6zM12 14.500v2"/></svg></i></div></article>
+        <article class="feature"><h3>Typos get caught</h3><p>We check the address before anyone can send to it.</p>
+          <div class="art badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.5 4.500L19 7.5"/></svg></div></article>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How a payment travels</h2>
+      <div class="stats">
+        <div class="stat"><p>From your link to your wallet</p>
+          <svg class="journey" viewBox="0 0 340 90" role="img" aria-label="Share a link, they pay a one-time address, it is converted, your coin arrives">
+            <path pathLength="1" d="M12 62C60 60 70 22 116 22s60 34 108 34 60-26 100-28"/><circle class="ping" cx="324" cy="28" r="5"/><circle cx="324" cy="28" r="5"/></svg>
+          <ol><li>Share link</li><li>They pay</li><li>Convert</li><li>Delivered</li></ol></div>
+        <div class="stat low"><p>Listed coins and networks</p><strong class="roll" id="coin-count">14</strong></div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Questions people ask</h2>
+      <details name="faq"><summary>Can the payer find my address?</summary><p>Not from Husher Wallet. Your address, your coin and the payout transaction are never sent to the payer’s browser.</p></details>
+      <details name="faq"><summary>Does this make payments untraceable?</summary><p>No. Transactions stay visible on public blockchains, and the exchange knows both addresses. This keeps the two people from being shown to each other.</p></details>
+      <details name="faq"><summary>Who pays the fees?</summary><p>Exchange and network fees come out of what the receiver gets. The payer also pays their own wallet’s network fee.</p></details>
+      <details name="faq"><summary>Can I send money this way too?</summary><p>Yes. Create a send link and your receiver enters their own coin and address. You pay in the coin you hold and never learn either.</p></details>
+      <details name="faq"><summary>Do you hold my keys?</summary><p>No. You only enter an address to be paid at. We never ask for a private key or recovery phrase.</p></details>
+      <div class="split closer"><div><h3>Ready to try it?</h3><p>Create a link in under a minute.</p></div><a class="button" href="/login">Get started</a></div>
     </section>
   </main>
-  <footer>Transactions stay visible on public blockchains. Husher Wallet keeps the two sides from being shown to each other; it does not make payments untraceable.</footer>
+  <footer><div class="split"><a class="brand" href="/"><img src="/favicon.svg" alt="">Husher Wallet</a>
+    <nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="https://github.com/HitenAnand2207/husher-wallet">Source code</a></nav></div>
+    <p>An independent portfolio project built on the Husher API. Not run by, or affiliated with, Husher.</p></footer>
 </body>
 </html>
