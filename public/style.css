@@ -72,6 +72,9 @@ nav a:not(.button):hover { color: var(--link); }
 footer { width: 100%; max-width: 61rem; margin: 0 auto; padding: 2rem 1.25rem; color: var(--muted); font-size: 0.875rem; display: grid; gap: 1.5rem; }
 body:not(.landing) footer { text-align: center; }
 .landing footer { border-top: 1px solid var(--line); }
+.credit { display: flex; align-items: center; gap: 0.6rem; width: fit-content; min-height: 2.75rem; color: var(--text); text-decoration: none; }
+.credit:hover { color: var(--link); }
+.credit img { width: 2.5rem; height: 2.5rem; object-fit: cover; border-radius: 0.5rem; }
 footer nav { flex-wrap: wrap; gap: 0.25rem 1.6rem; }
 
 /* Controls */
